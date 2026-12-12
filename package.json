@@ -3,6 +3,7 @@
     "@cliffy/command": "npm:@jsr/cliffy__command",
     "@sigma/deno-compat": "npm:@jsr/sigma__deno-compat@0.21.0",
     "@std/assert": "npm:@jsr/std__assert@1.0.18",
-    "@std/cli": "npm:@jsr/std__cli"
+    "@std/cli": "npm:@jsr/std__cli",
+    "@std/fmt": "npm:@jsr/std__fmt@1.0.9"
   }
 }

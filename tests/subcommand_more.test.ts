@@ -1,11 +1,4 @@
-import {
-  Args,
-  cli,
-  command,
-  isParseError,
-  opt,
-  subCommand,
-} from "@sigma/parse";
+import { Args, cli, command, isParseError, opt, subCommand } from "../mod.ts";
 import { assertNotMatch, assertStringIncludes } from "@std/assert";
 import { stripAnsiCode } from "@std/fmt/colors";
 
