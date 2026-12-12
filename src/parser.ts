@@ -102,7 +102,7 @@ export function parseTokens(
           i++;
         } else {
           i++;
-          if (i >= tokens.length || tokens[i].type !== "Positional") {
+          if (!isValueToken(tokens[i], argDef)) {
             handleParsingError(
               `Missing value for argument: --${token.name}`,
               options,
@@ -156,12 +156,22 @@ export function parseTokens(
         }
 
         if (argDef.type === "boolean") {
-          result[argDef.name] = true;
+          result[argDef.name] = token.value !== undefined
+            ? coerceValue(token.value, "boolean", options, `-${char}`)
+            : true;
+          i++;
+        } else if (token.value !== undefined) {
+          result[argDef.name] = coerceValue(
+            token.value,
+            argDef.type,
+            options,
+            `-${char}`,
+          );
           i++;
         } else {
           i++;
           let value: string;
-          if (i >= tokens.length || tokens[i].type !== "Positional") {
+          if (!isValueToken(tokens[i], argDef)) {
             handleParsingError(
               `Missing value for argument: -${char}`,
               options,
@@ -246,6 +256,19 @@ export function parseTokens(
     }
   }
 
+  /**
+   * Whether `next` can be the value of the option `argDef`: a positional,
+   * or for number options a negative number such as `-5` (unless it is a
+   * defined short flag).
+   */
+  function isValueToken(next: Token | undefined, argDef: OptDef): boolean {
+    if (!next) return false;
+    if (next.type === "Positional") return true;
+    return next.type === "ShortFlag" &&
+      (argDef.type === "number" || argDef.type === "number[]") &&
+      NEGATIVE_NUMBER.test(next.raw) && !shortFlagMap.has(next.chars[0]);
+  }
+
   function processPositional(value: string, fromSeparator = false) {
     if (positionalIndex < regularPositionalDefs.length) {
       const argDef = regularPositionalDefs[positionalIndex];
@@ -287,6 +310,8 @@ export function parseTokens(
 
   return { type: "success", result };
 }
+
+const NEGATIVE_NUMBER = /^-(\d|\.\d)/;
 
 /**
  * Coerces a string value to the specified type.

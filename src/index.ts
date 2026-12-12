@@ -359,7 +359,16 @@ function executeSubCommand(
       // Validate manually here for GenCompletionsCommand to catch missing shell
       validateResult(finalResult, optDefs, positionalDefs, parentOptions);
     } else if (status.type === "help") {
-      // Should probably just show help for gen-completions
+      const helpText = printHelp(
+        optDefs,
+        positionalDefs,
+        parentOptions,
+        undefined,
+        name,
+        path,
+      );
+      handleHelpDisplay(helpText, parentOptions || {});
+      return {};
     }
 
     const completions = generateFishCompletions(

@@ -1,5 +1,13 @@
-import { assertEquals, assertExists } from "@std/assert";
-import { arg, Args, cli, command, opt, subCommand } from "../mod.ts";
+import { assertEquals, assertExists, assertThrows } from "@std/assert";
+import {
+  arg,
+  Args,
+  cli,
+  command,
+  opt,
+  ParseError,
+  subCommand,
+} from "../mod.ts";
 import { parseTokens } from "../src/parser.ts";
 import { printHelp } from "../src/help.ts";
 
@@ -223,11 +231,8 @@ Deno.test("Coverage: index.ts executeSubCommand gen-completions help path", () =
   @cli({ name: "app", exitOnHelp: false })
   class App extends Args {}
 
-  try {
-    App.parse(["gen-completions", "--help"]);
-  } catch (_e) {
-    assertExists(_e);
-  }
+  // With exitOnHelp: false, help is reported by throwing instead of exiting.
+  assertThrows(() => App.parse(["gen-completions", "--help"]), ParseError);
 });
 
 Deno.test("Coverage: index.ts executeSubCommand mergedOptions description branch", () => {

@@ -19,6 +19,7 @@
     "npm:@jsr/sigma__deno-compat@0.21.0": "0.21.0",
     "npm:@jsr/std__assert@1.0.18": "1.0.18",
     "npm:@jsr/std__cli@*": "1.0.27",
+    "npm:@jsr/std__fmt@1.0.9": "1.0.9",
     "npm:@types/node@*": "22.15.15"
   },
   "jsr": {
@@ -233,7 +234,8 @@
         "npm:@jsr/cliffy__command@*",
         "npm:@jsr/sigma__deno-compat@0.21.0",
         "npm:@jsr/std__assert@1.0.18",
-        "npm:@jsr/std__cli@*"
+        "npm:@jsr/std__cli@*",
+        "npm:@jsr/std__fmt@1.0.9"
       ]
     }
   }

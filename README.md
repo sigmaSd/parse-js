@@ -38,6 +38,24 @@ const args = Calculator.parse(["10", "5", "--operation", "multiply"]);
 console.log(`${args.a} ${args.operation} ${args.b} = ...`);
 ```
 
+## Node and Bun
+
+Install from JSR with `npx jsr add @sigma/parse` (or `bunx jsr add`). Bun runs
+the decorators as is: `bun app.ts`.
+
+Node can't run decorators yet, so let [tsx](https://tsx.is) compile them on the
+fly, or bundle to plain JavaScript with esbuild:
+
+```sh
+npx tsx app.ts --name world
+npx esbuild app.ts --bundle --platform=node --format=esm \
+  --target=node22 --outfile=app.mjs
+node app.mjs --name world
+```
+
+Leave `experimentalDecorators` off in `tsconfig.json`: this library uses
+standard decorators.
+
 ## API Overview
 
 ### Main Command Class
